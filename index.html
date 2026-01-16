@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Party Hotline - Sustainable Fun, Healthy Partying</title>
+    <meta name="description" content="Creating sustainable social experiences for responsible adults. Cannabis positive, community-driven events in Chicago.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 1rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ff7900;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: #333;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ff7900;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ff7900 0%, #ff9a3c 100%);
+            padding: 140px 5% 100px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #00b9ff;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,185,255,0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,185,255,0.4);
+        }
+
+        /* Mission Section */
+        .mission {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .section-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #ff7900;
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #00b9ff;
+            border-radius: 2px;
+        }
+
+        .mission-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .mission-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: all 0.3s;
+            border-left: 5px solid #ff7900;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .mission-card h3 {
+            color: #00b9ff;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Brand Pillars */
+        .pillars {
+            background: linear-gradient(135deg, #00b9ff 0%, #0095cc 100%);
+            padding: 80px 5%;
+            color: white;
+        }
+
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .pillar-card {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        .pillar-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+
+        .pillar-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .founder-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .founder-card h3 {
+            color: #ff7900;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .founder-role {
+            color: #00b9ff;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+            padding: 80px 5%;
+        }
+
+        .contact-intro {
+            text-align: center;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #555;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .contact-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-card h3 {
+            color: #ff7900;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        /* Values Section */
+        .values {
+            background: #ffd966;
+            padding: 80px 5%;
+        }
+
+        .values-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-top: 3rem;
+        }
+
+        .value-tag {
+            background: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .value-tag:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 3rem 5%;
+            text-align: center;
+        }
+
+        footer a {
+            color: #ff7900;
+            text-decoration: none;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #ff7900;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 1rem;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .founders-grid, .mission-grid, .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">🎉 House Party Hotline</div>
+            <button class="mobile-menu-btn" onclick="toggleMenu()">☰</button>
+            <ul id="nav-menu">
+                <li><a href="#mission">Mission</a></li>
+                <li><a href="#pillars">Pillars</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#values">Values</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Create the Fun, Sustainable Solution</h1>
+            <p>Unite with young adults seeking meaningful connections through healthy, cannabis-positive social experiences in Chicago</p>
+            <a href="#mission" class="cta-button">Discover Our Vision</a>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission" id="mission">
+        <div class="section-content">
+            <h2 class="section-title">Our Mission</h2>
+            <div class="mission-grid">
+                <div class="mission-card">
+                    <h3>Social Icebreaker</h3>
+                    <p>We catalyze meaningful social interactions, breaking down barriers and bringing people together in authentic, engaging ways that foster real connections.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>Sustainable Fun</h3>
+                    <p>Creating experiences that are not only enjoyable but also mindful of our community's wellbeing and the environment, ensuring lasting positive impact.</p>
+                </div>
+                <div class="mission-card">
+                    <h3>Healthy Partying</h3>
+                    <p>Promoting responsible, cannabis-positive social gatherings that prioritize safety, inclusivity, and the mental and physical health of all participants.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Pillars -->
+    <section class="pillars" id="pillars">
+        <div class="section-content">
+            <h2 class="section-title" style="color: white;">Our Brand Pillars</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-icon">👥</div>
+                    <h3>Community</h3>
+                    <p>Building inclusive spaces where responsible adults can connect, share experiences, and uplift one another through meaningful social engagement.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">🎨</div>
+                    <h3>Creativity</h3>
+                    <p>Fostering artistic expression and innovative experiences that celebrate Chicago's vibrant independent music, film, and art scenes.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-icon">⚡</div>
+                    <h3>Optimization</h3>
+                    <p>Continuously improving our approach to create the most engaging, safe, and sustainable social experiences for our community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="section-content">
+            <h2 class="section-title">Meet the Founders</h2>
+            <div class="founders-grid">
+                <div class="founder-card">
+                    <h3>Charles Fox</h3>
+                    <p class="founder-role">Videographer, Writer & Performing Artist</p>
+                    <p>Originally from Western Massachusetts, Charles moved to Chicago in 2018 and quickly became deeply embedded in the city's independent music, film, and art scenes. His creative vision and storytelling expertise drive the artistic direction of House Party Hotline.</p>
+                </div>
+                <div class="founder-card">
+                    <h3>Bria Bridges</h3>
+                    <p class="founder-role">Videographer, Editor & Acrylic Painter</p>
+                    <p>With Jamaican roots and a background in South Florida, Bria now calls Logan Square home. As a videographer, editor, and acrylic painter, she brings a passion for uplifting other creatives and fostering inclusive artistic communities.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="values" id="values">
+        <div class="section-content">
+            <h2 class="section-title">What We Stand For</h2>
+            <div class="values-list">
+                <div class="value-tag">🌱 Sustainability</div>
+                <div class="value-tag">🤝 Inclusivity</div>
+                <div class="value-tag">🌿 Cannabis Positive</div>
+                <div class="value-tag">✨ Uplifting Others</div>
+                <div class="value-tag">🎯 Responsible Adults</div>
+                <div class="value-tag">💚 Healthy Partying</div>
+                <div class="value-tag">🔥 Social Catalyst</div>
+                <div class="value-tag">🎭 Creative Expression</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-content">
+            <h2 class="section-title">Have an Idea?</h2>
+            <p class="contact-intro">Let's create something amazing together. Whether you're planning an event, want to collaborate, or just want to chat about sustainable fun in Chicago—we're here for it.</p>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">📅</div>
+                    <h3>Book a Meeting</h3>
+                    <p>Schedule a 30-minute call with us to discuss your event ideas and how we can bring them to life.</p>
+                    <a href="https://calendly.com/housepartyhotlinechi/30min" target="_blank" class="cta-button" style="background: #ff7900; margin-top: 1rem;">Schedule Now</a>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-icon">✉️</div>
+                    <h3>Email Us</h3>
+                    <p>Prefer to reach out directly? Drop us a line and we'll get back to you within 24 hours.</p>
+                    <a href="mailto:housepartyhotlinechi@gmail.com" class="cta-button" style="background: #00b9ff; margin-top: 1rem;">Send Email</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 House Party Hotline. Creating sustainable fun in Chicago.</p>
+        <p>Contact: <a href="mailto:housepartyhotlinechi@gmail.com">housepartyhotlinechi@gmail.com</a></p>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            menu.classList.toggle('active');
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    document.getElementById('nav-menu').classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
